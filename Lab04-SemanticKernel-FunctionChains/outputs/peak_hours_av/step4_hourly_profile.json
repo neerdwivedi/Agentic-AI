@@ -1,0 +1,121 @@
+{
+  "kind": "profile",
+  "station": {
+    "id": "AV",
+    "name": "Anand Vihar"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 0 values blanked (none)",
+    "fill_short_gaps: 0 values filled (gaps of 2 h or less)",
+    "hourly_profile: peak at 03:00 (382.8), cleanest at 14:00 (203.5)"
+  ],
+  "profile": [
+    {
+      "hour": 0,
+      "mean_pm25": 326.4
+    },
+    {
+      "hour": 1,
+      "mean_pm25": 370.0
+    },
+    {
+      "hour": 2,
+      "mean_pm25": 351.3
+    },
+    {
+      "hour": 3,
+      "mean_pm25": 382.8
+    },
+    {
+      "hour": 4,
+      "mean_pm25": 355.9
+    },
+    {
+      "hour": 5,
+      "mean_pm25": 354.4
+    },
+    {
+      "hour": 6,
+      "mean_pm25": 335.6
+    },
+    {
+      "hour": 7,
+      "mean_pm25": 328.0
+    },
+    {
+      "hour": 8,
+      "mean_pm25": 301.8
+    },
+    {
+      "hour": 9,
+      "mean_pm25": 296.9
+    },
+    {
+      "hour": 10,
+      "mean_pm25": 273.9
+    },
+    {
+      "hour": 11,
+      "mean_pm25": 256.3
+    },
+    {
+      "hour": 12,
+      "mean_pm25": 222.5
+    },
+    {
+      "hour": 13,
+      "mean_pm25": 228.1
+    },
+    {
+      "hour": 14,
+      "mean_pm25": 203.5
+    },
+    {
+      "hour": 15,
+      "mean_pm25": 215.5
+    },
+    {
+      "hour": 16,
+      "mean_pm25": 211.1
+    },
+    {
+      "hour": 17,
+      "mean_pm25": 216.5
+    },
+    {
+      "hour": 18,
+      "mean_pm25": 243.0
+    },
+    {
+      "hour": 19,
+      "mean_pm25": 240.4
+    },
+    {
+      "hour": 20,
+      "mean_pm25": 269.5
+    },
+    {
+      "hour": 21,
+      "mean_pm25": 302.5
+    },
+    {
+      "hour": 22,
+      "mean_pm25": 302.1
+    },
+    {
+      "hour": 23,
+      "mean_pm25": 328.0
+    }
+  ],
+  "peak_hours": [
+    3,
+    1,
+    4
+  ],
+  "clean_hours": [
+    14,
+    16,
+    15
+  ]
+}

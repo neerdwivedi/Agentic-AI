@@ -1,0 +1,4 @@
+autogen-agentchat>=0.7
+autogen-ext[openai]>=0.7
+pandas>=2.0
+pytest>=8

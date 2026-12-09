@@ -1,0 +1,25 @@
+{
+  "kind": "advice",
+  "station": {
+    "id": "AV",
+    "name": "Anand Vihar"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 0 values blanked (none)",
+    "fill_short_gaps: 0 values filled (gaps of 2 h or less)",
+    "hourly_profile: peak at 03:00 (382.8), cleanest at 14:00 (203.5)",
+    "peak_hours_advice: advice written"
+  ],
+  "text": "Anand Vihar: PM2.5 is highest around 03:00, 01:00, 04:00 (up to 382.8 ug/m3) and lowest around 14:00, 16:00, 15:00 (203.5 ug/m3), 1.9 times lower. Schedule outdoor activity, ventilation and school sports in the cleaner hours. Even the cleanest hour is at a level that would be Very Poor (sub-index 364) if it lasted all day.",
+  "peak_hours": [
+    3,
+    1,
+    4
+  ],
+  "clean_hours": [
+    14,
+    16,
+    15
+  ]
+}

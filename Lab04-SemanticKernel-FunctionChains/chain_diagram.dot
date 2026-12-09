@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; nodesep=0.35; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#e8f1fb", color="#3a6ea5"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  csv [label="data/\nncr_air_quality.csv", shape=folder, fillcolor="#fff4d6", color="#a07a1a"];
+  subgraph cluster_k { label="Semantic Kernel (AirWatchPipeline service wrapper)"; fontname="Helvetica-Bold"; style="rounded,dashed"; color="#888888";
+    load [label="ingest.\nload_station"]; screen [label="quality.\nscreen_readings"]; fill [label="quality.\nfill_short_gaps"];
+    dav [label="aqi.\ndaily_averages"]; daqi [label="aqi.\ndaily_aqi"]; bull [label="bulletin.\nwrite_bulletin", fillcolor="#e3f2df", color="#3d8b37"];
+    prof [label="aqi.\nhourly_profile"]; peak [label="bulletin.\npeak_hours_advice", fillcolor="#e3f2df", color="#3d8b37"];
+    rank [label="bulletin.\nrank_stations", fillcolor="#e3f2df", color="#3d8b37"];
+  }
+  csv -> load; load -> screen [label="readings"]; screen -> fill [label="screened"]; fill -> dav [label="filled"];
+  dav -> daqi [label="daily"]; daqi -> bull [label="aqi"];
+  fill -> prof [label="filled", style=dashed]; prof -> peak [label="profile", style=dashed];
+  daqi -> rank [label="aqi x 5 stations", style=dotted];
+  out [label="outputs/\nevery step saved as JSON\n+ bulletin.md / ranking.md", shape=note, fillcolor="#f3f3f3", color="#777777"];
+  bull -> out; rank -> out; peak -> out;
+}

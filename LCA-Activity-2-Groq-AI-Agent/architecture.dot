@@ -1,0 +1,22 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; nodesep=0.4; ranksep=0.5; compound=true;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef3fb", color="#41679e"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  user [label="User question\n(natural language)", fillcolor="#f2f2f2", color="#666666"];
+  subgraph cluster_a { label="Part A: function-calling agent (OpenAI SDK)"; style="rounded,dashed"; color="#999999"; fontname="Helvetica-Bold";
+    agent [label="AirWatchAgent loop\n(max 5 rounds)"];
+    llm [label="Groq free tier\nllama-3.3-70b-versatile\n+ 4 JSON schemas", shape=cylinder, fillcolor="#fff3d9", color="#a8801c"];
+    exec [label="execute_tool()\nvalidates arguments,\nnever raises"];
+    fns [label="Native functions\ncalculate_aqi\naverage_readings\ncompare_locations\nactivity_advice", fillcolor="#e5f3e1", color="#3f8a39"];
+  }
+  subgraph cluster_b { label="Part B: Semantic Kernel"; style="rounded,dashed"; color="#999999"; fontname="Helvetica-Bold";
+    kernel [label="Kernel"];
+    plug [label="plugin 'air'\n(native functions,\n@kernel_function)", fillcolor="#e5f3e1", color="#3f8a39"];
+    sem [label="writer.health_bulletin\n(semantic function,\nprompt on Groq)", fillcolor="#fff3d9", color="#a8801c"];
+  }
+  answer [label="Final answer /\nparents' bulletin", fillcolor="#f2f2f2", color="#666666"];
+  user -> agent; agent -> llm [label="messages + tools"]; llm -> agent [label="tool_calls (name, JSON args)"];
+  agent -> exec; exec -> fns; fns -> exec [label="real result"]; exec -> agent [label="role: tool"];
+  agent -> answer;
+  user -> kernel [style=dashed]; kernel -> plug [label="kernel.invoke()"]; plug -> sem [label="numbers"]; sem -> answer;
+}

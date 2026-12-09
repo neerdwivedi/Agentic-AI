@@ -1,0 +1,63 @@
+{
+  "kind": "ranking",
+  "station": {
+    "id": "NCR",
+    "name": "Delhi NCR network"
+  },
+  "log": [
+    "rank_stations: 5 stations ranked"
+  ],
+  "ranking": [
+    {
+      "station": "AV",
+      "name": "Anand Vihar",
+      "mean_aqi": 475,
+      "category": "Severe",
+      "severe_days": 13,
+      "days_reported": 14,
+      "values_removed": 0,
+      "rank": 1
+    },
+    {
+      "station": "ITO",
+      "name": "ITO",
+      "mean_aqi": 364,
+      "category": "Very Poor",
+      "severe_days": 0,
+      "days_reported": 14,
+      "values_removed": 0,
+      "rank": 2
+    },
+    {
+      "station": "DW",
+      "name": "Dwarka Sector 8",
+      "mean_aqi": 285,
+      "category": "Poor",
+      "severe_days": 0,
+      "days_reported": 14,
+      "values_removed": 0,
+      "rank": 3
+    },
+    {
+      "station": "NOI",
+      "name": "Sector 62",
+      "mean_aqi": 281,
+      "category": "Poor",
+      "severe_days": 0,
+      "days_reported": 14,
+      "values_removed": 0,
+      "rank": 4
+    },
+    {
+      "station": "GGN",
+      "name": "Sector 51",
+      "mean_aqi": 272,
+      "category": "Poor",
+      "severe_days": 0,
+      "days_reported": 13,
+      "values_removed": 12,
+      "rank": 5
+    }
+  ],
+  "markdown": "| Rank | Station | Mean AQI | Category | Severe days | Days reported | Values removed |\n|---|---|---|---|---|---|---|\n| 1 | Anand Vihar (AV) | 475 | Severe | 13 | 14 | 0 |\n| 2 | ITO (ITO) | 364 | Very Poor | 0 | 14 | 0 |\n| 3 | Dwarka Sector 8 (DW) | 285 | Poor | 0 | 14 | 0 |\n| 4 | Sector 62 (NOI) | 281 | Poor | 0 | 14 | 0 |\n| 5 | Sector 51 (GGN) | 272 | Poor | 0 | 13 | 12 |"
+}

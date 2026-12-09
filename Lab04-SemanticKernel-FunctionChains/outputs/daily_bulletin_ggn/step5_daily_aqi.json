@@ -1,0 +1,203 @@
+{
+  "kind": "aqi",
+  "station": {
+    "id": "GGN",
+    "name": "Sector 51"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 12 values blanked (stuck sensor 10, negative 1, spike 1)",
+    "fill_short_gaps: 2 values filled (gaps of 2 h or less)",
+    "daily_averages: 14 days, 13 with at least 16 valid hours",
+    "daily_aqi: mean AQI 272, worst 301 on 2026-11-04"
+  ],
+  "days": [
+    {
+      "date": "2026-11-01",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 118.4,
+      "pm10": 208.2,
+      "valid": true,
+      "si_pm25": 295,
+      "si_pm10": 172,
+      "aqi": 295,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-02",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 109.2,
+      "pm10": 194.8,
+      "valid": true,
+      "si_pm25": 264,
+      "si_pm10": 163,
+      "aqi": 264,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-03",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 119.2,
+      "pm10": 210.1,
+      "valid": true,
+      "si_pm25": 297,
+      "si_pm10": 173,
+      "aqi": 297,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-04",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 121.9,
+      "pm10": 217.4,
+      "valid": true,
+      "si_pm25": 301,
+      "si_pm10": 178,
+      "aqi": 301,
+      "category": "Very Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-05",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 97.7,
+      "pm10": 177.9,
+      "valid": true,
+      "si_pm25": 226,
+      "si_pm10": 152,
+      "aqi": 226,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-06",
+      "hours_pm25": 14,
+      "hours_pm10": 24,
+      "pm25": 114.3,
+      "pm10": 233.1,
+      "valid": false,
+      "si_pm25": null,
+      "si_pm10": null,
+      "aqi": null,
+      "category": "Not reported",
+      "dominant": null
+    },
+    {
+      "date": "2026-11-07",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 108.8,
+      "pm10": 193.2,
+      "valid": true,
+      "si_pm25": 263,
+      "si_pm10": 162,
+      "aqi": 263,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-08",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 115.7,
+      "pm10": 208.1,
+      "valid": true,
+      "si_pm25": 286,
+      "si_pm10": 172,
+      "aqi": 286,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-09",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 117.0,
+      "pm10": 215.3,
+      "valid": true,
+      "si_pm25": 290,
+      "si_pm10": 177,
+      "aqi": 290,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-10",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 119.6,
+      "pm10": 215.6,
+      "valid": true,
+      "si_pm25": 299,
+      "si_pm10": 177,
+      "aqi": 299,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-11",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 101.3,
+      "pm10": 179.1,
+      "valid": true,
+      "si_pm25": 238,
+      "si_pm10": 153,
+      "aqi": 238,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-12",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 114.7,
+      "pm10": 205.2,
+      "valid": true,
+      "si_pm25": 282,
+      "si_pm10": 170,
+      "aqi": 282,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-13",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 100.0,
+      "pm10": 179.2,
+      "valid": true,
+      "si_pm25": 233,
+      "si_pm10": 153,
+      "aqi": 233,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-14",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 107.6,
+      "pm10": 194.7,
+      "valid": true,
+      "si_pm25": 259,
+      "si_pm10": 163,
+      "aqi": 259,
+      "category": "Poor",
+      "dominant": "PM2.5"
+    }
+  ],
+  "flag_counts": {
+    "stuck sensor": 10,
+    "negative": 1,
+    "spike": 1
+  }
+}

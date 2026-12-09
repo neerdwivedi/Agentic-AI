@@ -1,0 +1,47 @@
+{
+  "kind": "bulletin",
+  "station": {
+    "id": "AV",
+    "name": "Anand Vihar"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 0 values blanked (none)",
+    "fill_short_gaps: 0 values filled (gaps of 2 h or less)",
+    "daily_averages: 14 days, 14 with at least 16 valid hours",
+    "daily_aqi: mean AQI 475, worst 500 on 2026-11-03",
+    "write_bulletin: bulletin written"
+  ],
+  "markdown": "# Air quality bulletin: Anand Vihar (AV)\n\n**Latest day (2026-11-14): AQI 490, Severe** (dominant pollutant PM10)\n\nHealth advice: Everyone should avoid outdoor activity; schools should move activities indoors; use N95 masks outside.\n\n| Date | PM2.5 | PM10 | Sub-index PM2.5 | Sub-index PM10 | AQI | Category |\n|---|---|---|---|---|---|---|\n| 2026-11-01 | 267.5 | 462.9 | 413 | 441 | 441 | Severe |\n| 2026-11-02 | 246.9 | 430.0 | 398 | 400 | 400 | Very Poor |\n| 2026-11-03 | 322.4 | 561.1 | 456 | 500 | 500 | Severe |\n| 2026-11-04 | 317.6 | 554.0 | 452 | 500 | 500 | Severe |\n| 2026-11-05 | 279.7 | 479.0 | 423 | 461 | 461 | Severe |\n| 2026-11-06 | 298.9 | 520.2 | 438 | 500 | 500 | Severe |\n| 2026-11-07 | 280.6 | 489.6 | 424 | 475 | 475 | Severe |\n| 2026-11-08 | 258.2 | 445.9 | 406 | 420 | 420 | Severe |\n| 2026-11-09 | 290.5 | 498.1 | 431 | 485 | 485 | Severe |\n| 2026-11-10 | 288.1 | 519.2 | 429 | 500 | 500 | Severe |\n| 2026-11-11 | 285.0 | 492.1 | 427 | 478 | 478 | Severe |\n| 2026-11-12 | 302.5 | 539.2 | 440 | 500 | 500 | Severe |\n| 2026-11-13 | 309.8 | 538.7 | 446 | 500 | 500 | Severe |\n| 2026-11-14 | 286.6 | 501.7 | 428 | 490 | 490 | Severe |\n\nPeriod mean AQI 475 (Severe). Worst day 2026-11-03 (AQI 500). Days by category: Severe 13, Very Poor 1.\n\nProcessing log:\n1. load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00\n2. screen_readings: 0 values blanked (none)\n3. fill_short_gaps: 0 values filled (gaps of 2 h or less)\n4. daily_averages: 14 days, 14 with at least 16 valid hours\n5. daily_aqi: mean AQI 475, worst 500 on 2026-11-03\n6. write_bulletin: bulletin written",
+  "mean_aqi": 475,
+  "latest": {
+    "date": "2026-11-14",
+    "hours_pm25": 24,
+    "hours_pm10": 24,
+    "pm25": 286.6,
+    "pm10": 501.7,
+    "valid": true,
+    "si_pm25": 428,
+    "si_pm10": 490,
+    "aqi": 490,
+    "category": "Severe",
+    "dominant": "PM10"
+  },
+  "worst": {
+    "date": "2026-11-03",
+    "hours_pm25": 24,
+    "hours_pm10": 24,
+    "pm25": 322.4,
+    "pm10": 561.1,
+    "valid": true,
+    "si_pm25": 456,
+    "si_pm10": 500,
+    "aqi": 500,
+    "category": "Severe",
+    "dominant": "PM10"
+  },
+  "category_counts": {
+    "Severe": 13,
+    "Very Poor": 1
+  }
+}

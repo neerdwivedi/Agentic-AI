@@ -1,0 +1,282 @@
+{
+  "kind": "screened",
+  "station": {
+    "id": "DW",
+    "name": "Dwarka Sector 8"
+  },
+  "log": [
+    "load_station: 24 hourly readings, 2026-11-01 00:00 to 2026-11-01 23:00",
+    "screen_readings: 24 values blanked (stuck sensor 24)"
+  ],
+  "readings": [
+    {
+      "timestamp": "2026-11-01 00:00",
+      "pm25": null,
+      "pm10": 296.9
+    },
+    {
+      "timestamp": "2026-11-01 01:00",
+      "pm25": null,
+      "pm10": 303.0
+    },
+    {
+      "timestamp": "2026-11-01 02:00",
+      "pm25": null,
+      "pm10": 256.8
+    },
+    {
+      "timestamp": "2026-11-01 03:00",
+      "pm25": null,
+      "pm10": 296.8
+    },
+    {
+      "timestamp": "2026-11-01 04:00",
+      "pm25": null,
+      "pm10": 288.7
+    },
+    {
+      "timestamp": "2026-11-01 05:00",
+      "pm25": null,
+      "pm10": 288.7
+    },
+    {
+      "timestamp": "2026-11-01 06:00",
+      "pm25": null,
+      "pm10": 215.5
+    },
+    {
+      "timestamp": "2026-11-01 07:00",
+      "pm25": null,
+      "pm10": 225.6
+    },
+    {
+      "timestamp": "2026-11-01 08:00",
+      "pm25": null,
+      "pm10": 275.0
+    },
+    {
+      "timestamp": "2026-11-01 09:00",
+      "pm25": null,
+      "pm10": 191.1
+    },
+    {
+      "timestamp": "2026-11-01 10:00",
+      "pm25": null,
+      "pm10": 185.2
+    },
+    {
+      "timestamp": "2026-11-01 11:00",
+      "pm25": null,
+      "pm10": 203.8
+    },
+    {
+      "timestamp": "2026-11-01 12:00",
+      "pm25": null,
+      "pm10": 131.9
+    },
+    {
+      "timestamp": "2026-11-01 13:00",
+      "pm25": null,
+      "pm10": 159.5
+    },
+    {
+      "timestamp": "2026-11-01 14:00",
+      "pm25": null,
+      "pm10": 163.4
+    },
+    {
+      "timestamp": "2026-11-01 15:00",
+      "pm25": null,
+      "pm10": 141.2
+    },
+    {
+      "timestamp": "2026-11-01 16:00",
+      "pm25": null,
+      "pm10": 196.7
+    },
+    {
+      "timestamp": "2026-11-01 17:00",
+      "pm25": null,
+      "pm10": 167.6
+    },
+    {
+      "timestamp": "2026-11-01 18:00",
+      "pm25": null,
+      "pm10": 224.5
+    },
+    {
+      "timestamp": "2026-11-01 19:00",
+      "pm25": null,
+      "pm10": 175.4
+    },
+    {
+      "timestamp": "2026-11-01 20:00",
+      "pm25": null,
+      "pm10": 232.0
+    },
+    {
+      "timestamp": "2026-11-01 21:00",
+      "pm25": null,
+      "pm10": 258.4
+    },
+    {
+      "timestamp": "2026-11-01 22:00",
+      "pm25": null,
+      "pm10": 241.8
+    },
+    {
+      "timestamp": "2026-11-01 23:00",
+      "pm25": null,
+      "pm10": 244.0
+    }
+  ],
+  "flags": [
+    {
+      "timestamp": "2026-11-01 00:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 01:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 02:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 03:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 04:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 05:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 06:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 07:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 08:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 09:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 10:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 11:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 12:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 13:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 14:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 15:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 16:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 17:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 18:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 19:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 20:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 21:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 22:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    },
+    {
+      "timestamp": "2026-11-01 23:00",
+      "pollutant": "pm25",
+      "value": "150.0",
+      "reason": "stuck sensor"
+    }
+  ],
+  "flag_counts": {
+    "stuck sensor": 24
+  }
+}

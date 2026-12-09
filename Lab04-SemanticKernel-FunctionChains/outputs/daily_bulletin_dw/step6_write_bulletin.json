@@ -1,0 +1,47 @@
+{
+  "kind": "bulletin",
+  "station": {
+    "id": "DW",
+    "name": "Dwarka Sector 8"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 0 values blanked (none)",
+    "fill_short_gaps: 0 values filled (gaps of 2 h or less)",
+    "daily_averages: 14 days, 14 with at least 16 valid hours",
+    "daily_aqi: mean AQI 285, worst 322 on 2026-11-02",
+    "write_bulletin: bulletin written"
+  ],
+  "markdown": "# Air quality bulletin: Dwarka Sector 8 (DW)\n\n**Latest day (2026-11-14): AQI 209, Poor** (dominant pollutant PM2.5)\n\nHealth advice: Everyone should reduce prolonged outdoor exertion; sensitive groups should avoid it.\n\n| Date | PM2.5 | PM10 | Sub-index PM2.5 | Sub-index PM10 | AQI | Category |\n|---|---|---|---|---|---|---|\n| 2026-11-01 | 136.4 | 223.5 | 313 | 182 | 313 | Very Poor |\n| 2026-11-02 | 148.5 | 239.7 | 322 | 193 | 322 | Very Poor |\n| 2026-11-03 | 137.2 | 222.3 | 313 | 182 | 313 | Very Poor |\n| 2026-11-04 | 128.3 | 214.9 | 306 | 177 | 306 | Very Poor |\n| 2026-11-05 | 136.7 | 220.9 | 313 | 181 | 313 | Very Poor |\n| 2026-11-06 | 120.7 | 202.7 | 301 | 168 | 301 | Very Poor |\n| 2026-11-07 | 127.6 | 212.1 | 306 | 175 | 306 | Very Poor |\n| 2026-11-08 | 123.2 | 200.9 | 302 | 167 | 302 | Very Poor |\n| 2026-11-09 | 118.8 | 197.1 | 296 | 165 | 296 | Poor |\n| 2026-11-10 | 105.5 | 176.1 | 252 | 151 | 252 | Poor |\n| 2026-11-11 | 99.2 | 168.5 | 231 | 146 | 231 | Poor |\n| 2026-11-12 | 118.4 | 196.8 | 295 | 165 | 295 | Poor |\n| 2026-11-13 | 98.0 | 164.1 | 227 | 143 | 227 | Poor |\n| 2026-11-14 | 92.7 | 151.5 | 209 | 134 | 209 | Poor |\n\nPeriod mean AQI 285 (Poor). Worst day 2026-11-02 (AQI 322). Days by category: Very Poor 8, Poor 6.\n\nProcessing log:\n1. load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00\n2. screen_readings: 0 values blanked (none)\n3. fill_short_gaps: 0 values filled (gaps of 2 h or less)\n4. daily_averages: 14 days, 14 with at least 16 valid hours\n5. daily_aqi: mean AQI 285, worst 322 on 2026-11-02\n6. write_bulletin: bulletin written",
+  "mean_aqi": 285,
+  "latest": {
+    "date": "2026-11-14",
+    "hours_pm25": 24,
+    "hours_pm10": 24,
+    "pm25": 92.7,
+    "pm10": 151.5,
+    "valid": true,
+    "si_pm25": 209,
+    "si_pm10": 134,
+    "aqi": 209,
+    "category": "Poor",
+    "dominant": "PM2.5"
+  },
+  "worst": {
+    "date": "2026-11-02",
+    "hours_pm25": 24,
+    "hours_pm10": 24,
+    "pm25": 148.5,
+    "pm10": 239.7,
+    "valid": true,
+    "si_pm25": 322,
+    "si_pm10": 193,
+    "aqi": 322,
+    "category": "Very Poor",
+    "dominant": "PM2.5"
+  },
+  "category_counts": {
+    "Very Poor": 8,
+    "Poor": 6
+  }
+}

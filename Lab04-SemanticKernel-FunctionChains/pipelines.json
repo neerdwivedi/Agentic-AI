@@ -1,0 +1,29 @@
+{
+  "daily_bulletin": {
+    "description": "Hourly readings -> screened -> gaps filled -> daily averages -> daily AQI -> bulletin",
+    "steps": [
+      {"function": "ingest.load_station", "args": {"file_path": "{file}", "station_id": "{station}"}},
+      {"function": "quality.screen_readings", "args": {"valid_max": 999, "stuck_hours": 6}},
+      {"function": "quality.fill_short_gaps", "args": {"max_gap": 2}},
+      {"function": "aqi.daily_averages", "args": {"min_hours": 16}},
+      {"function": "aqi.daily_aqi"},
+      {"function": "bulletin.write_bulletin"}
+    ]
+  },
+  "peak_hours": {
+    "description": "Hourly readings -> screened -> gaps filled -> hour-of-day profile -> outdoor timing advice",
+    "steps": [
+      {"function": "ingest.load_station", "args": {"file_path": "{file}", "station_id": "{station}"}},
+      {"function": "quality.screen_readings"},
+      {"function": "quality.fill_short_gaps"},
+      {"function": "aqi.hourly_profile"},
+      {"function": "bulletin.peak_hours_advice"}
+    ]
+  },
+  "network_ranking": {
+    "description": "Run daily_bulletin up to daily_aqi for every station, then rank the stations",
+    "for_each_station": "daily_bulletin",
+    "stop_after": "aqi.daily_aqi",
+    "final_step": "bulletin.rank_stations"
+  }
+}

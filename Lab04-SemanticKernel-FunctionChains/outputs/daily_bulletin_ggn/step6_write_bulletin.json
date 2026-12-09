@@ -1,0 +1,47 @@
+{
+  "kind": "bulletin",
+  "station": {
+    "id": "GGN",
+    "name": "Sector 51"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 12 values blanked (stuck sensor 10, negative 1, spike 1)",
+    "fill_short_gaps: 2 values filled (gaps of 2 h or less)",
+    "daily_averages: 14 days, 13 with at least 16 valid hours",
+    "daily_aqi: mean AQI 272, worst 301 on 2026-11-04",
+    "write_bulletin: bulletin written"
+  ],
+  "markdown": "# Air quality bulletin: Sector 51 (GGN)\n\n**Latest day (2026-11-14): AQI 259, Poor** (dominant pollutant PM2.5)\n\nHealth advice: Everyone should reduce prolonged outdoor exertion; sensitive groups should avoid it.\n\n| Date | PM2.5 | PM10 | Sub-index PM2.5 | Sub-index PM10 | AQI | Category |\n|---|---|---|---|---|---|---|\n| 2026-11-01 | 118.4 | 208.2 | 295 | 172 | 295 | Poor |\n| 2026-11-02 | 109.2 | 194.8 | 264 | 163 | 264 | Poor |\n| 2026-11-03 | 119.2 | 210.1 | 297 | 173 | 297 | Poor |\n| 2026-11-04 | 121.9 | 217.4 | 301 | 178 | 301 | Very Poor |\n| 2026-11-05 | 97.7 | 177.9 | 226 | 152 | 226 | Poor |\n| 2026-11-06 | 114.3 | 233.1 | - | - | - | Not reported (14 valid hours) |\n| 2026-11-07 | 108.8 | 193.2 | 263 | 162 | 263 | Poor |\n| 2026-11-08 | 115.7 | 208.1 | 286 | 172 | 286 | Poor |\n| 2026-11-09 | 117.0 | 215.3 | 290 | 177 | 290 | Poor |\n| 2026-11-10 | 119.6 | 215.6 | 299 | 177 | 299 | Poor |\n| 2026-11-11 | 101.3 | 179.1 | 238 | 153 | 238 | Poor |\n| 2026-11-12 | 114.7 | 205.2 | 282 | 170 | 282 | Poor |\n| 2026-11-13 | 100.0 | 179.2 | 233 | 153 | 233 | Poor |\n| 2026-11-14 | 107.6 | 194.7 | 259 | 163 | 259 | Poor |\n\nPeriod mean AQI 272 (Poor). Worst day 2026-11-04 (AQI 301). Days by category: Poor 12, Very Poor 1.\nData quality: stuck sensor 10, negative 1, spike 1 values removed before averaging.\nNot reported (under 16 valid hours): 2026-11-06.\n\nProcessing log:\n1. load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00\n2. screen_readings: 12 values blanked (stuck sensor 10, negative 1, spike 1)\n3. fill_short_gaps: 2 values filled (gaps of 2 h or less)\n4. daily_averages: 14 days, 13 with at least 16 valid hours\n5. daily_aqi: mean AQI 272, worst 301 on 2026-11-04\n6. write_bulletin: bulletin written",
+  "mean_aqi": 272,
+  "latest": {
+    "date": "2026-11-14",
+    "hours_pm25": 24,
+    "hours_pm10": 24,
+    "pm25": 107.6,
+    "pm10": 194.7,
+    "valid": true,
+    "si_pm25": 259,
+    "si_pm10": 163,
+    "aqi": 259,
+    "category": "Poor",
+    "dominant": "PM2.5"
+  },
+  "worst": {
+    "date": "2026-11-04",
+    "hours_pm25": 24,
+    "hours_pm10": 24,
+    "pm25": 121.9,
+    "pm10": 217.4,
+    "valid": true,
+    "si_pm25": 301,
+    "si_pm10": 178,
+    "aqi": 301,
+    "category": "Very Poor",
+    "dominant": "PM2.5"
+  },
+  "category_counts": {
+    "Poor": 12,
+    "Very Poor": 1
+  }
+}

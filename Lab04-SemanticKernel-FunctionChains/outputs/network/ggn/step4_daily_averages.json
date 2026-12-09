@@ -1,0 +1,132 @@
+{
+  "kind": "daily",
+  "station": {
+    "id": "GGN",
+    "name": "Sector 51"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 12 values blanked (stuck sensor 10, negative 1, spike 1)",
+    "fill_short_gaps: 2 values filled (gaps of 2 h or less)",
+    "daily_averages: 14 days, 13 with at least 16 valid hours"
+  ],
+  "days": [
+    {
+      "date": "2026-11-01",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 118.4,
+      "pm10": 208.2,
+      "valid": true
+    },
+    {
+      "date": "2026-11-02",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 109.2,
+      "pm10": 194.8,
+      "valid": true
+    },
+    {
+      "date": "2026-11-03",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 119.2,
+      "pm10": 210.1,
+      "valid": true
+    },
+    {
+      "date": "2026-11-04",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 121.9,
+      "pm10": 217.4,
+      "valid": true
+    },
+    {
+      "date": "2026-11-05",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 97.7,
+      "pm10": 177.9,
+      "valid": true
+    },
+    {
+      "date": "2026-11-06",
+      "hours_pm25": 14,
+      "hours_pm10": 24,
+      "pm25": 114.3,
+      "pm10": 233.1,
+      "valid": false
+    },
+    {
+      "date": "2026-11-07",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 108.8,
+      "pm10": 193.2,
+      "valid": true
+    },
+    {
+      "date": "2026-11-08",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 115.7,
+      "pm10": 208.1,
+      "valid": true
+    },
+    {
+      "date": "2026-11-09",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 117.0,
+      "pm10": 215.3,
+      "valid": true
+    },
+    {
+      "date": "2026-11-10",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 119.6,
+      "pm10": 215.6,
+      "valid": true
+    },
+    {
+      "date": "2026-11-11",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 101.3,
+      "pm10": 179.1,
+      "valid": true
+    },
+    {
+      "date": "2026-11-12",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 114.7,
+      "pm10": 205.2,
+      "valid": true
+    },
+    {
+      "date": "2026-11-13",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 100.0,
+      "pm10": 179.2,
+      "valid": true
+    },
+    {
+      "date": "2026-11-14",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 107.6,
+      "pm10": 194.7,
+      "valid": true
+    }
+  ],
+  "flag_counts": {
+    "stuck sensor": 10,
+    "negative": 1,
+    "spike": 1
+  }
+}

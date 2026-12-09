@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; nodesep=0.45; ranksep=0.55;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eaf1fb", color="#3d6aa2"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  user [label="User task", fillcolor="#f1f1f1", color="#666666"];
+  subgraph cluster_t { label="RoundRobinGroupChat (fixed turn order)"; fontname="Helvetica-Bold"; style="rounded,dashed"; color="#8a8a8a";
+    analyst [label="Analyst\nDATA READY / INSUFFICIENT INPUT"];
+    advisor [label="HealthAdvisor\nbullet-point advice"];
+    writer [label="Writer\nadvisory draft\n(recorded on the Board)"];
+    reviewer [label="Reviewer\nAPPROVE / REVISE"];
+  }
+  dtools [label="Data tools\nlist_stations, daily_aqi,\ntrend_summary, sensor_faults", shape=component, fillcolor="#e4f2df", color="#3c8636"];
+  atool [label="activity_advice", shape=component, fillcolor="#e4f2df", color="#3c8636"];
+  ctool [label="check_draft\nword limit, Source line,\nunverified numbers,\nsensor-fault note", shape=component, fillcolor="#e4f2df", color="#3c8636"];
+  board [label="Shared Board\nnumbers returned by tools\n+ Writer's drafts", shape=cylinder, fillcolor="#fff3d8", color="#a37d1b"];
+  data [label="data/ncr_air_quality.csv\n5 stations, hourly", shape=folder, fillcolor="#fff3d8", color="#a37d1b"];
+  llm [label="Groq free tier\n(OpenAIChatCompletionClient)", shape=cylinder, fillcolor="#fbe9e7", color="#b0473a"];
+  stop [label="Termination (first met)\n1. Reviewer starts with APPROVE\n2. Analyst starts with INSUFFICIENT INPUT\n3. MaxMessageTermination(16)\n4. TimeoutTermination(600 s)", shape=note, fillcolor="#f8dddd", color="#b04040"];
+  final [label="consolidate()\nfinal response + Markdown log", fillcolor="#f1f1f1", color="#666666"];
+
+  llm -> user [style=invis];
+  llm -> analyst [label="used by all 4 agents", style=dotted, arrowhead=none];
+  user -> analyst; analyst -> advisor; advisor -> writer; writer -> reviewer;
+  reviewer -> analyst [label="REVISE: next round", style=dashed, color="#b03030", fontcolor="#b03030", constraint=false];
+  analyst -> dtools [dir=both]; dtools -> data [style=dotted]; dtools -> board [label="numbers", style=dotted];
+  advisor -> atool [dir=both]; reviewer -> ctool [dir=both]; ctool -> board [dir=back, style=dotted];
+  writer -> board [label="draft", style=dotted];
+  reviewer -> stop [style=dotted]; stop -> final;
+}

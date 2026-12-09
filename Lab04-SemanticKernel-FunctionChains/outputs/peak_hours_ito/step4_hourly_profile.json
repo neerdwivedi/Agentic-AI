@@ -1,0 +1,121 @@
+{
+  "kind": "profile",
+  "station": {
+    "id": "ITO",
+    "name": "ITO"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 0 values blanked (none)",
+    "fill_short_gaps: 0 values filled (gaps of 2 h or less)",
+    "hourly_profile: peak at 22:00 (274.2), cleanest at 16:00 (130.3)"
+  ],
+  "profile": [
+    {
+      "hour": 0,
+      "mean_pm25": 231.4
+    },
+    {
+      "hour": 1,
+      "mean_pm25": 242.4
+    },
+    {
+      "hour": 2,
+      "mean_pm25": 238.9
+    },
+    {
+      "hour": 3,
+      "mean_pm25": 237.1
+    },
+    {
+      "hour": 4,
+      "mean_pm25": 246.2
+    },
+    {
+      "hour": 5,
+      "mean_pm25": 247.1
+    },
+    {
+      "hour": 6,
+      "mean_pm25": 229.4
+    },
+    {
+      "hour": 7,
+      "mean_pm25": 215.2
+    },
+    {
+      "hour": 8,
+      "mean_pm25": 218.6
+    },
+    {
+      "hour": 9,
+      "mean_pm25": 183.7
+    },
+    {
+      "hour": 10,
+      "mean_pm25": 177.0
+    },
+    {
+      "hour": 11,
+      "mean_pm25": 158.5
+    },
+    {
+      "hour": 12,
+      "mean_pm25": 151.8
+    },
+    {
+      "hour": 13,
+      "mean_pm25": 146.1
+    },
+    {
+      "hour": 14,
+      "mean_pm25": 140.9
+    },
+    {
+      "hour": 15,
+      "mean_pm25": 139.8
+    },
+    {
+      "hour": 16,
+      "mean_pm25": 130.3
+    },
+    {
+      "hour": 17,
+      "mean_pm25": 133.4
+    },
+    {
+      "hour": 18,
+      "mean_pm25": 209.9
+    },
+    {
+      "hour": 19,
+      "mean_pm25": 211.6
+    },
+    {
+      "hour": 20,
+      "mean_pm25": 243.0
+    },
+    {
+      "hour": 21,
+      "mean_pm25": 256.4
+    },
+    {
+      "hour": 22,
+      "mean_pm25": 274.2
+    },
+    {
+      "hour": 23,
+      "mean_pm25": 220.8
+    }
+  ],
+  "peak_hours": [
+    22,
+    21,
+    5
+  ],
+  "clean_hours": [
+    16,
+    17,
+    15
+  ]
+}

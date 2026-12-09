@@ -1,0 +1,128 @@
+{
+  "kind": "daily",
+  "station": {
+    "id": "NOI",
+    "name": "Sector 62"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 0 values blanked (none)",
+    "fill_short_gaps: 0 values filled (gaps of 2 h or less)",
+    "daily_averages: 14 days, 14 with at least 16 valid hours"
+  ],
+  "days": [
+    {
+      "date": "2026-11-01",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 94.8,
+      "pm10": 165.3,
+      "valid": true
+    },
+    {
+      "date": "2026-11-02",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 106.0,
+      "pm10": 183.3,
+      "valid": true
+    },
+    {
+      "date": "2026-11-03",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 115.0,
+      "pm10": 198.8,
+      "valid": true
+    },
+    {
+      "date": "2026-11-04",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 107.8,
+      "pm10": 180.1,
+      "valid": true
+    },
+    {
+      "date": "2026-11-05",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 78.7,
+      "pm10": 135.1,
+      "valid": true
+    },
+    {
+      "date": "2026-11-06",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 117.1,
+      "pm10": 205.6,
+      "valid": true
+    },
+    {
+      "date": "2026-11-07",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 121.2,
+      "pm10": 208.8,
+      "valid": true
+    },
+    {
+      "date": "2026-11-08",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 132.8,
+      "pm10": 233.5,
+      "valid": true
+    },
+    {
+      "date": "2026-11-09",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 118.2,
+      "pm10": 204.0,
+      "valid": true
+    },
+    {
+      "date": "2026-11-10",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 135.3,
+      "pm10": 234.1,
+      "valid": true
+    },
+    {
+      "date": "2026-11-11",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 136.7,
+      "pm10": 233.2,
+      "valid": true
+    },
+    {
+      "date": "2026-11-12",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 144.2,
+      "pm10": 243.2,
+      "valid": true
+    },
+    {
+      "date": "2026-11-13",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 143.7,
+      "pm10": 238.1,
+      "valid": true
+    },
+    {
+      "date": "2026-11-14",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 126.5,
+      "pm10": 216.5,
+      "valid": true
+    }
+  ],
+  "flag_counts": {}
+}

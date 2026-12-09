@@ -1,0 +1,60 @@
+{
+  "kind": "aqi",
+  "station": {
+    "id": "DW",
+    "name": "Dwarka Sector 8"
+  },
+  "log": [
+    "load_station: 72 hourly readings, 2026-11-01 00:00 to 2026-11-03 23:00",
+    "screen_readings: 14 values blanked (missing 12, negative 1, not a number 1)",
+    "fill_short_gaps: 4 values filled (gaps of 2 h or less)",
+    "daily_averages: 3 days, 3 with at least 16 valid hours",
+    "daily_aqi: mean AQI 319, worst 332 on 2026-11-02"
+  ],
+  "days": [
+    {
+      "date": "2026-11-01",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 136.9,
+      "pm10": 222.8,
+      "valid": true,
+      "si_pm25": 313,
+      "si_pm10": 182,
+      "aqi": 313,
+      "category": "Very Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-02",
+      "hours_pm25": 16,
+      "hours_pm10": 24,
+      "pm25": 161.6,
+      "pm10": 239.7,
+      "valid": true,
+      "si_pm25": 332,
+      "si_pm10": 193,
+      "aqi": 332,
+      "category": "Very Poor",
+      "dominant": "PM2.5"
+    },
+    {
+      "date": "2026-11-03",
+      "hours_pm25": 22,
+      "hours_pm10": 24,
+      "pm25": 133.8,
+      "pm10": 222.3,
+      "valid": true,
+      "si_pm25": 311,
+      "si_pm10": 182,
+      "aqi": 311,
+      "category": "Very Poor",
+      "dominant": "PM2.5"
+    }
+  ],
+  "flag_counts": {
+    "missing": 12,
+    "negative": 1,
+    "not a number": 1
+  }
+}

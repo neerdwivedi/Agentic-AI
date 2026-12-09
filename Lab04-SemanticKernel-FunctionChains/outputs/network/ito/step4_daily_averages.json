@@ -1,0 +1,128 @@
+{
+  "kind": "daily",
+  "station": {
+    "id": "ITO",
+    "name": "ITO"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 0 values blanked (none)",
+    "fill_short_gaps: 0 values filled (gaps of 2 h or less)",
+    "daily_averages: 14 days, 14 with at least 16 valid hours"
+  ],
+  "days": [
+    {
+      "date": "2026-11-01",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 228.8,
+      "pm10": 392.3,
+      "valid": true
+    },
+    {
+      "date": "2026-11-02",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 213.4,
+      "pm10": 358.5,
+      "valid": true
+    },
+    {
+      "date": "2026-11-03",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 179.1,
+      "pm10": 305.5,
+      "valid": true
+    },
+    {
+      "date": "2026-11-04",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 163.9,
+      "pm10": 276.2,
+      "valid": true
+    },
+    {
+      "date": "2026-11-05",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 197.9,
+      "pm10": 330.3,
+      "valid": true
+    },
+    {
+      "date": "2026-11-06",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 216.6,
+      "pm10": 366.7,
+      "valid": true
+    },
+    {
+      "date": "2026-11-07",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 218.9,
+      "pm10": 376.9,
+      "valid": true
+    },
+    {
+      "date": "2026-11-08",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 233.8,
+      "pm10": 406.3,
+      "valid": true
+    },
+    {
+      "date": "2026-11-09",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 208.4,
+      "pm10": 342.9,
+      "valid": true
+    },
+    {
+      "date": "2026-11-10",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 194.1,
+      "pm10": 326.4,
+      "valid": true
+    },
+    {
+      "date": "2026-11-11",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 216.8,
+      "pm10": 362.0,
+      "valid": true
+    },
+    {
+      "date": "2026-11-12",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 198.6,
+      "pm10": 347.3,
+      "valid": true
+    },
+    {
+      "date": "2026-11-13",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 188.1,
+      "pm10": 320.0,
+      "valid": true
+    },
+    {
+      "date": "2026-11-14",
+      "hours_pm25": 24,
+      "hours_pm10": 24,
+      "pm25": 190.4,
+      "pm10": 327.2,
+      "valid": true
+    }
+  ],
+  "flag_counts": {}
+}

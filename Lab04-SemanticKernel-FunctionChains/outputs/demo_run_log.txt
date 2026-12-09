@@ -1,0 +1,231 @@
+
+==========================================================================================
+1. Kernel and registered functions
+==========================================================================================
+  ingest.load_station          Load the hourly PM2.5 and PM10 readings of one station from a CSV file.
+  quality.fill_short_gaps      Fill gaps of up to max_gap hours by straight-line interpolation; longer gaps stay empty.
+  quality.screen_readings      Flag non-numeric, negative, out-of-range, stuck and spike readings and blank them out.
+  aqi.daily_aqi                CPCB sub-indices for PM2.5 and PM10, the daily AQI, category and dominant pollutant.
+  aqi.daily_averages           24-hour averages per day; a day needs at least min_hours valid hours.
+  aqi.hourly_profile           Average PM2.5 for each hour of the day, to find the most and least polluted hours.
+  bulletin.peak_hours_advice   Advice on the best and worst hours to be outdoors, from an hourly profile.
+  bulletin.rank_stations       Rank several stations by mean daily AQI from a list of aqi packets.
+  bulletin.write_bulletin      Write a Markdown air quality bulletin for one station from its daily AQI.
+
+Chains in pipelines.json:
+  daily_bulletin   Hourly readings -> screened -> gaps filled -> daily averages -> daily AQI -> bulletin
+  peak_hours       Hourly readings -> screened -> gaps filled -> hour-of-day profile -> outdoor timing advice
+  network_ranking  Run daily_bulletin up to daily_aqi for every station, then rank the stations
+
+==========================================================================================
+2. Running functions one at a time (manual chaining)
+==========================================================================================
+load_station    -> load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+screen_readings -> screen_readings: 0 values blanked (none)
+daily_averages  -> daily_averages: 14 days, 14 with at least 16 valid hours
+                   first day: {'date': '2026-11-01', 'hours_pm25': 24, 'hours_pm10': 24, 'pm25': 94.8, 'pm10': 165.3, 'valid': True}
+daily_aqi       -> 2026-11-01: sub-indices PM2.5 216, PM10 144 -> AQI 216 Poor
+
+==========================================================================================
+3. Chain 'daily_bulletin' (6 functions) for every station
+==========================================================================================
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'AV'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 14 days, 14 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 475, worst 500 on 2026-11-03
+  step 6 bulletin.write_bulletin      -> bulletin  | write_bulletin: bulletin written
+  => AV: latest AQI 490 Severe, period mean 475
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'ITO'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 14 days, 14 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 364, worst 388 on 2026-11-08
+  step 6 bulletin.write_bulletin      -> bulletin  | write_bulletin: bulletin written
+  => ITO: latest AQI 354 Very Poor, period mean 364
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'DW'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 14 days, 14 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 285, worst 322 on 2026-11-02
+  step 6 bulletin.write_bulletin      -> bulletin  | write_bulletin: bulletin written
+  => DW: latest AQI 209 Poor, period mean 285
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'GGN'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 12 values blanked (stuck sensor 10, negative 1, spike 1)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 2 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 14 days, 13 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 272, worst 301 on 2026-11-04
+  step 6 bulletin.write_bulletin      -> bulletin  | write_bulletin: bulletin written
+  => GGN: latest AQI 259 Poor, period mean 272
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'NOI'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 14 days, 14 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 281, worst 319 on 2026-11-12
+  step 6 bulletin.write_bulletin      -> bulletin  | write_bulletin: bulletin written
+  => NOI: latest AQI 305 Very Poor, period mean 281
+
+Bulletin for Gurugram (saved as outputs/daily_bulletin_ggn/bulletin.md):
+
+# Air quality bulletin: Sector 51 (GGN)
+
+**Latest day (2026-11-14): AQI 259, Poor** (dominant pollutant PM2.5)
+
+Health advice: Everyone should reduce prolonged outdoor exertion; sensitive groups should avoid it.
+
+| Date | PM2.5 | PM10 | Sub-index PM2.5 | Sub-index PM10 | AQI | Category |
+|---|---|---|---|---|---|---|
+| 2026-11-01 | 118.4 | 208.2 | 295 | 172 | 295 | Poor |
+| 2026-11-02 | 109.2 | 194.8 | 264 | 163 | 264 | Poor |
+| 2026-11-03 | 119.2 | 210.1 | 297 | 173 | 297 | Poor |
+| 2026-11-04 | 121.9 | 217.4 | 301 | 178 | 301 | Very Poor |
+| 2026-11-05 | 97.7 | 177.9 | 226 | 152 | 226 | Poor |
+| 2026-11-06 | 114.3 | 233.1 | - | - | - | Not reported (14 valid hours) |
+| 2026-11-07 | 108.8 | 193.2 | 263 | 162 | 263 | Poor |
+| 2026-11-08 | 115.7 | 208.1 | 286 | 172 | 286 | Poor |
+| 2026-11-09 | 117.0 | 215.3 | 290 | 177 | 290 | Poor |
+| 2026-11-10 | 119.6 | 215.6 | 299 | 177 | 299 | Poor |
+| 2026-11-11 | 101.3 | 179.1 | 238 | 153 | 238 | Poor |
+| 2026-11-12 | 114.7 | 205.2 | 282 | 170 | 282 | Poor |
+| 2026-11-13 | 100.0 | 179.2 | 233 | 153 | 233 | Poor |
+| 2026-11-14 | 107.6 | 194.7 | 259 | 163 | 259 | Poor |
+
+Period mean AQI 272 (Poor). Worst day 2026-11-04 (AQI 301). Days by category: Poor 12, Very Poor 1.
+Data quality: stuck sensor 10, negative 1, spike 1 values removed before averaging.
+Not reported (under 16 valid hours): 2026-11-06.
+
+Processing log:
+1. load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+2. screen_readings: 12 values blanked (stuck sensor 10, negative 1, spike 1)
+3. fill_short_gaps: 2 values filled (gaps of 2 h or less)
+4. daily_averages: 14 days, 13 with at least 16 valid hours
+5. daily_aqi: mean AQI 272, worst 301 on 2026-11-04
+6. write_bulletin: bulletin written
+
+==========================================================================================
+4. Chain 'peak_hours' (5 functions)
+==========================================================================================
+
+>>> peak_hours {'file': 'data/ncr_air_quality.csv', 'station': 'ITO'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.hourly_profile           -> profile   | hourly_profile: peak at 22:00 (274.2), cleanest at 16:00 (130.3)
+  step 5 bulletin.peak_hours_advice   -> advice    | peak_hours_advice: advice written
+  => ITO: PM2.5 is highest around 22:00, 21:00, 05:00 (up to 274.2 ug/m3) and lowest around 16:00, 17:00, 15:00 (130.3 ug/m3), 2.1 times lower. Schedule outdoor activity, ventilation and school sports in the cleaner hours. Even the cleanest hour is at a level that would be Very Poor (sub-index 308) if it lasted all day.
+
+>>> peak_hours {'file': 'data/ncr_air_quality.csv', 'station': 'AV'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.hourly_profile           -> profile   | hourly_profile: peak at 03:00 (382.8), cleanest at 14:00 (203.5)
+  step 5 bulletin.peak_hours_advice   -> advice    | peak_hours_advice: advice written
+  => Anand Vihar: PM2.5 is highest around 03:00, 01:00, 04:00 (up to 382.8 ug/m3) and lowest around 14:00, 16:00, 15:00 (203.5 ug/m3), 1.9 times lower. Schedule outdoor activity, ventilation and school sports in the cleaner hours. Even the cleanest hour is at a level that would be Very Poor (sub-index 364) if it lasted all day.
+
+==========================================================================================
+5. Chain 'network_ranking' (daily_bulletin for 5 stations, then rank_stations)
+==========================================================================================
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'AV'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 14 days, 14 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 475, worst 500 on 2026-11-03
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'ITO'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 14 days, 14 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 364, worst 388 on 2026-11-08
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'DW'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 14 days, 14 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 285, worst 322 on 2026-11-02
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'GGN'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 12 values blanked (stuck sensor 10, negative 1, spike 1)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 2 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 14 days, 13 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 272, worst 301 on 2026-11-04
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'NOI'}
+  step 1 ingest.load_station          -> readings  | load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 14 days, 14 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 281, worst 319 on 2026-11-12
+
+| Rank | Station | Mean AQI | Category | Severe days | Days reported | Values removed |
+|---|---|---|---|---|---|---|
+| 1 | Anand Vihar (AV) | 475 | Severe | 13 | 14 | 0 |
+| 2 | ITO (ITO) | 364 | Very Poor | 0 | 14 | 0 |
+| 3 | Dwarka Sector 8 (DW) | 285 | Poor | 0 | 14 | 0 |
+| 4 | Sector 62 (NOI) | 281 | Poor | 0 | 14 | 0 |
+| 5 | Sector 51 (GGN) | 272 | Poor | 0 | 13 | 12 |
+
+==========================================================================================
+6. Missing, incorrect and unexpected inputs
+==========================================================================================
+
+>>> daily_bulletin {'file': 'data/test_messy_DW.csv', 'station': 'DW'}
+  step 1 ingest.load_station          -> readings  | load_station: 72 hourly readings, 2026-11-01 00:00 to 2026-11-03 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 14 values blanked (missing 12, negative 1, not a number 1)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 4 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages           -> daily     | daily_averages: 3 days, 3 with at least 16 valid hours
+  step 5 aqi.daily_aqi                -> aqi       | daily_aqi: mean AQI 319, worst 332 on 2026-11-02
+  step 6 bulletin.write_bulletin      -> bulletin  | write_bulletin: bulletin written
+  [text, blanks, negative, 10-hour gap] completed. Reported days: 2026-11-01 313, 2026-11-02 332, 2026-11-03 311
+
+>>> daily_bulletin {'file': 'data/test_too_short.csv', 'station': 'DW'}
+  step 1 ingest.load_station          -> readings  | load_station: 12 hourly readings, 2026-11-01 00:00 to 2026-11-01 11:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 0 values blanked (none)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages: FAILED -> daily_averages: no day has 16 or more valid hours, so no daily average can be reported.
+  [only 12 hours of data] stopped at aqi.daily_averages: daily_averages: no day has 16 or more valid hours, so no daily average can be reported.
+
+>>> daily_bulletin {'file': 'data/test_all_stuck.csv', 'station': 'DW'}
+  step 1 ingest.load_station          -> readings  | load_station: 24 hourly readings, 2026-11-01 00:00 to 2026-11-01 23:00
+  step 2 quality.screen_readings      -> screened  | screen_readings: 24 values blanked (stuck sensor 24)
+  step 3 quality.fill_short_gaps      -> filled    | fill_short_gaps: 0 values filled (gaps of 2 h or less)
+  step 4 aqi.daily_averages: FAILED -> daily_averages: no day has 16 or more valid hours, so no daily average can be reported.
+  [sensor stuck all day] stopped at aqi.daily_averages: daily_averages: no day has 16 or more valid hours, so no daily average can be reported.
+
+>>> daily_bulletin {'file': 'data/test_wrong_column.csv', 'station': 'DW'}
+  step 1 ingest.load_station: FAILED -> load_station: column(s) missing: pm25_ugm3.
+  [wrong column name] stopped at ingest.load_station: load_station: column(s) missing: pm25_ugm3.
+
+>>> daily_bulletin {'file': 'data/nope.csv', 'station': 'DW'}
+  step 1 ingest.load_station: FAILED -> load_station: file 'data/nope.csv' not found.
+  [file does not exist] stopped at ingest.load_station: load_station: file 'data/nope.csv' not found.
+
+>>> daily_bulletin {'file': 'data/ncr_air_quality.csv', 'station': 'XYZ'}
+  step 1 ingest.load_station: FAILED -> load_station: no readings for station 'XYZ'. Stations in file: AV, DW, GGN, ITO, NOI.
+  [unknown station] stopped at ingest.load_station: load_station: no readings for station 'XYZ'. Stations in file: AV, DW, GGN, ITO, NOI.
+
+Calling functions in the wrong order:
+  aqi.daily_aqi on raw readings -> daily_aqi: expects daily data, got 'readings'. Check the order of the chain.
+  bulletin.write_bulletin on raw readings -> write_bulletin: expects aqi data, got 'readings'. Check the order of the chain.
+  aqi.forecast -> Unknown function 'aqi.forecast'. Available: ingest.load_station, quality.fill_short_gaps, quality.screen_readings, aqi.daily_aqi, aqi.daily_averages, aqi.hourly_profile, bulletin.peak_hours_advice, bulletin.rank_stations, bulletin.write_bulletin
+
+==========================================================================================
+7. Manual steps vs the chain: same result, less code
+==========================================================================================
+  manual: 5 calls written by hand (0.026 s) | chain: 1 call (0.028 s)
+  identical daily AQI values: True
+  Dwarka daily AQI: [313, 322, 313, 306, 313, 301, 306, 302, 296, 252, 231, 295, 227, 209]

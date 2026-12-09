@@ -1,0 +1,46 @@
+{
+  "kind": "bulletin",
+  "station": {
+    "id": "ITO",
+    "name": "ITO"
+  },
+  "log": [
+    "load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00",
+    "screen_readings: 0 values blanked (none)",
+    "fill_short_gaps: 0 values filled (gaps of 2 h or less)",
+    "daily_averages: 14 days, 14 with at least 16 valid hours",
+    "daily_aqi: mean AQI 364, worst 388 on 2026-11-08",
+    "write_bulletin: bulletin written"
+  ],
+  "markdown": "# Air quality bulletin: ITO (ITO)\n\n**Latest day (2026-11-14): AQI 354, Very Poor** (dominant pollutant PM2.5)\n\nHealth advice: Avoid outdoor exercise; sensitive groups should stay indoors; keep windows closed at night and early morning.\n\n| Date | PM2.5 | PM10 | Sub-index PM2.5 | Sub-index PM10 | AQI | Category |\n|---|---|---|---|---|---|---|\n| 2026-11-01 | 228.8 | 392.3 | 384 | 353 | 384 | Very Poor |\n| 2026-11-02 | 213.4 | 358.5 | 372 | 311 | 372 | Very Poor |\n| 2026-11-03 | 179.1 | 305.5 | 345 | 256 | 345 | Very Poor |\n| 2026-11-04 | 163.9 | 276.2 | 334 | 226 | 334 | Very Poor |\n| 2026-11-05 | 197.9 | 330.3 | 360 | 280 | 360 | Very Poor |\n| 2026-11-06 | 216.6 | 366.7 | 374 | 321 | 374 | Very Poor |\n| 2026-11-07 | 218.9 | 376.9 | 376 | 334 | 376 | Very Poor |\n| 2026-11-08 | 233.8 | 406.3 | 388 | 370 | 388 | Very Poor |\n| 2026-11-09 | 208.4 | 342.9 | 368 | 293 | 368 | Very Poor |\n| 2026-11-10 | 194.1 | 326.4 | 357 | 276 | 357 | Very Poor |\n| 2026-11-11 | 216.8 | 362.0 | 374 | 315 | 374 | Very Poor |\n| 2026-11-12 | 198.6 | 347.3 | 360 | 297 | 360 | Very Poor |\n| 2026-11-13 | 188.1 | 320.0 | 352 | 270 | 352 | Very Poor |\n| 2026-11-14 | 190.4 | 327.2 | 354 | 277 | 354 | Very Poor |\n\nPeriod mean AQI 364 (Very Poor). Worst day 2026-11-08 (AQI 388). Days by category: Very Poor 14.\n\nProcessing log:\n1. load_station: 336 hourly readings, 2026-11-01 00:00 to 2026-11-14 23:00\n2. screen_readings: 0 values blanked (none)\n3. fill_short_gaps: 0 values filled (gaps of 2 h or less)\n4. daily_averages: 14 days, 14 with at least 16 valid hours\n5. daily_aqi: mean AQI 364, worst 388 on 2026-11-08\n6. write_bulletin: bulletin written",
+  "mean_aqi": 364,
+  "latest": {
+    "date": "2026-11-14",
+    "hours_pm25": 24,
+    "hours_pm10": 24,
+    "pm25": 190.4,
+    "pm10": 327.2,
+    "valid": true,
+    "si_pm25": 354,
+    "si_pm10": 277,
+    "aqi": 354,
+    "category": "Very Poor",
+    "dominant": "PM2.5"
+  },
+  "worst": {
+    "date": "2026-11-08",
+    "hours_pm25": 24,
+    "hours_pm10": 24,
+    "pm25": 233.8,
+    "pm10": 406.3,
+    "valid": true,
+    "si_pm25": 388,
+    "si_pm10": 370,
+    "aqi": 388,
+    "category": "Very Poor",
+    "dominant": "PM2.5"
+  },
+  "category_counts": {
+    "Very Poor": 14
+  }
+}
