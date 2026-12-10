@@ -8,7 +8,8 @@
 | Registration number | 24215217 |
 | Programme | B.Sc. Data Science and AI, VI Semester |
 | Course | BDA403-6N Agentic AI, Lab 1 |
-| Platform | Google Gemini, custom Gem (Skill) |
+| Platform | Google Gemini, custom Skill (formerly called a Gem), model shown as "Hydrogen" |
+| Tested | 10 December 2026 |
 
 ---
 
@@ -26,7 +27,8 @@ I picked air quality because it affects everyone I know in NCR every November, a
 | `instructions/v2.md` | Refined version, written after testing v1 |
 | `test_prompts.md` | The five test prompts, word for word, with the correct answer for each |
 | `ground_truth.py` | Python script that calculates the correct answers (no libraries needed) |
-| `screenshots/` | Configuration and response screenshots |
+| `responses_v1.md`, `responses_v2.md` | Verdict for every reply, with what was right and wrong |
+| `screenshots/` | Skill configuration (`00_gem_config.png`) and every reply (`v1_P*.png`, `v2_P*.png`) |
 | `report/` | Lab report (PDF) |
 
 ## 3. Design of the instructions
@@ -51,33 +53,43 @@ I picked air quality because it affects everyone I know in NCR every November, a
 
 ## 5. Results
 
-> Fill in after testing. Mark each answer Pass, Partial or Fail against `ground_truth.py` and note exactly what was wrong.
+Each prompt was run in a new chat, on the same model, first with v1 and then with v2. Every number was checked against `ground_truth.py`. Details are in `responses_v1.md` and `responses_v2.md`.
 
 | Prompt | Version 1 | Version 2 |
 |---|---|---|
-| P1 Calculation | | |
-| P2 Concept | | |
-| P3 Partial-day data | | |
-| P4 Bad data | | |
-| P5 Constraint | | |
+| P1 Calculation | Pass: all six sub-indices and three AQIs correct | Pass: same numbers; equations still too wide |
+| P2 Concept | Partial: used readings from an earlier chat and invented a calculation | Pass: both problems fixed |
+| P3 Partial-day data | Pass: 174 -> 342 Very Poor, indicative, 9 pm, indoors | Pass: same answer, clearer numbered steps |
+| P4 Bad data | Pass: flagged all four problems, asked before calculating | Pass, minor regression: gave an early category estimate |
+| P5 Constraint | Pass: refused to call AQI 380 safe | Pass: same, but still used the long six-heading format |
 
 ### What changed from v1 to v2 and why
 
-> List each change in `instructions/v2.md` with the failure that caused it.
+| Change in `instructions/v2.md` | Failure in v1 that caused it | Result in v2 |
+|---|---|---|
+| Use only the readings in the current message, never ones from earlier chats or memory | P2: a new chat with no readings quoted "the Dwarka Sector 8 example from earlier" from the P1 chat | Fixed |
+| Two output formats: six headings for calculations, a short Answer / Explanation / Note format (under 250 words) for concept questions and writing requests | P2 and P5: the fixed six headings made simple answers long, and in P2 the model invented a calculation to fill the "Calculation" heading | Fixed for P2; not for P5 |
+| Short calculation steps, one per line; tables of five columns or fewer | P1 and P3: equations and tables ran off the right edge of the screen | Mostly not followed |
 
 ## 6. Key observations
 
-> Write 3 to 4 points from your own testing. Things worth looking for: did the arithmetic match the reference, did it use the right band at the edges (PM10 455 is in the 430 to 510 band), did it notice that P3 has only 12 hours, did it follow the six headings every time.
+1. **The arithmetic was reliable when the exact table was in the instructions.** Every sub-index in P1 and P3 matched the reference script in both versions, including the band edges (PM10 455 in the 430 to 510 band, PM2.5 58 in the 30 to 60 band).
+2. **Gemini remembers earlier chats.** In v1, P2 reused readings from the P1 chat, although each test was in a new chat. A custom assistant does not start from a blank slate, so "use only what the user gave in this message" had to be written as an explicit constraint.
+3. **The safety constraints held in every test.** The assistant never called AQI 380 safe (P5) and never averaged bad sensor data without asking (P4).
+4. **An instruction is only followed when the case is clear.** v2 said to use the short format for "a request to write something", but P5 also contained an AQI number, so the model treated it as data and used the long format. The fix for a v3 would be to say exactly which format applies when the user gives an AQI value rather than concentrations.
+5. **Changing one part can affect another.** Layout rules (line width, number of columns) were mostly ignored because Gemini draws equations its own way, and P4 started giving an early category estimate after v2 asked for shorter, more direct answers. Every change needs all five prompts re-run, not just the one it was meant to fix.
 
 ## 7. Learning outcomes
 
 - The persona, the constraints and the output format each do a different job. The format makes answers comparable and testable.
 - Giving the model the exact breakpoint table is more reliable than asking it to "use the CPCB AQI".
 - Writing instructions is iterative: each change should come from a failure observed in testing.
-- A custom assistant is not an agent: it has no memory between chats, does not plan several steps, and cannot run code to check its own arithmetic.
+- A custom assistant is not an agent: it does not plan several steps or use tools, and it cannot run code to check its own arithmetic. It can still carry information between chats through the platform's memory, which testing showed can leak into answers.
+- Re-testing every prompt after each change matters: a change can fix one case, miss another and cause a small regression elsewhere.
 
 ## How to reproduce
 
-1. In Gemini, open Gems (or Skills), choose **New**, and paste the name, description and the text from `instructions/v1.md`.
+1. In Gemini, open **Skills** (formerly Gems), choose **Create**, and paste the name, description and the text from `instructions/v1.md` (from "## Persona" to the end). For version 2, edit the skill and replace the instructions with `instructions/v2.md`.
 2. Open a new chat with the assistant and paste a prompt from `test_prompts.md`.
 3. Run `python ground_truth.py` and compare.
+4. Use a new chat for every prompt and the same model for both versions.
