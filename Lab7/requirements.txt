@@ -1,0 +1,2 @@
+py_trees>=2.2
+pydot>=1.4  # optional, only for tree images (also needs Graphviz)
