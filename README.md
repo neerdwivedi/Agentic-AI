@@ -12,6 +12,7 @@ Every lab builds on one application: **AirWatch NCR**, an assistant that turns a
 | 4 | [`Lab04-SemanticKernel-FunctionChains`](Lab04-SemanticKernel-FunctionChains) | Semantic Kernel plugins and a service wrapper running chains defined in JSON: load, screen, fill gaps, daily AQI, bulletin |
 | LCA 2 | [`LCA-Activity-2-Groq-AI-Agent`](LCA-Activity-2-Groq-AI-Agent) | Air quality agent with function calling on Groq, plus a Semantic Kernel plugin and a semantic function that writes a notice for parents |
 | 5 | [`Lab05-AutoGen-MultiAgent-GroupChat`](Lab05-AutoGen-MultiAgent-GroupChat) | AutoGen round-robin team (Analyst, HealthAdvisor, Writer, Reviewer) with tools, a shared evidence board, termination conditions and a consolidated answer |
+| 7 | [`Lab7`](Lab7) | Behavior tree (py_trees) for a campus delivery robot: selector, sequences, blackboard, Retry / Inverter / OneShot decorators, three test scenarios. A different scenario from AirWatch NCR, set by the lab brief |
 
 **Data:** hourly PM2.5, PM10 and NO2 for five stations (Anand Vihar, ITO, Dwarka Sector 8, Sector 51 Gurugram, Sector 62 Noida), 1 to 14 November 2026, simulated with a fixed seed so that each station has a known behaviour to test against.
 
