@@ -1,0 +1,207 @@
+==============================================================================
+Scenario b) Low battery at the start
+Start: battery=15%  position=office  parcel=waiting  route=route A  obstacle=False  blocked routes=none
+==============================================================================
+
+--- Tick 1 ------------------------------------------------------------
+[o] Robot [*]
+    {-} Recharge if battery low [*]
+        -^- Battery low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15%
+        --> GoToDock [*] -- driving to the dock
+    {-} Deliver parcel [-]
+        --> ParcelAvailable [-]
+        -^- Pick up once [-]
+            --> PickParcel [-]
+        -^- Try another route [-]
+            [-] Follow a route [-]
+                --> PlanRoute [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+Blackboard: battery=10%  position=dock  parcel=waiting  route=route A  obstacle=False
+
+--- Tick 2 ------------------------------------------------------------
+[o] Robot [*]
+    {-} Recharge if battery low [*]
+        -^- Battery low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15%
+        --> GoToDock [*] -- charging, 40%
+    {-} Deliver parcel [-]
+        --> ParcelAvailable [-]
+        -^- Pick up once [-]
+            --> PickParcel [-]
+        -^- Try another route [-]
+            [-] Follow a route [-]
+                --> PlanRoute [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+Blackboard: battery=40%  position=dock  parcel=waiting  route=route A  obstacle=False
+
+--- Tick 3 ------------------------------------------------------------
+[o] Robot [*]
+    {-} Recharge if battery low [*]
+        -^- Battery low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15%
+        --> GoToDock [*] -- charging, 70%
+    {-} Deliver parcel [-]
+        --> ParcelAvailable [-]
+        -^- Pick up once [-]
+            --> PickParcel [-]
+        -^- Try another route [-]
+            [-] Follow a route [-]
+                --> PlanRoute [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+Blackboard: battery=70%  position=dock  parcel=waiting  route=route A  obstacle=False
+
+--- Tick 4 ------------------------------------------------------------
+[o] Robot [✓]
+    {-} Recharge if battery low [✓]
+        -^- Battery low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15%
+        --> GoToDock [✓] -- fully charged
+    {-} Deliver parcel [-]
+        --> ParcelAvailable [-]
+        -^- Pick up once [-]
+            --> PickParcel [-]
+        -^- Try another route [-]
+            [-] Follow a route [-]
+                --> PlanRoute [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+Blackboard: battery=100%  position=dock  parcel=waiting  route=route A  obstacle=False
+
+--- Tick 5 ------------------------------------------------------------
+[o] Robot [*]
+    {-} Recharge if battery low [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 100%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver parcel [*]
+        --> ParcelAvailable [✓] -- parcel waiting
+        -^- Pick up once [✓] -- oneshot completed
+            --> PickParcel [✓] -- parcel picked up at the office
+        -^- Try another route [*] -- running [status: 0 failure from 3]
+            [-] Follow a route [*]
+                --> PlanRoute [✓] -- using route A
+                --> PathClear [✓] -- route A clear
+                --> MoveToDestination [*] -- moving, step 1/3
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+Blackboard: battery=95%  position=route A, step 1/3  parcel=carried  route=route A  obstacle=False
+
+--- Tick 6 ------------------------------------------------------------
+[o] Robot [*]
+    {-} Recharge if battery low [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 95%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver parcel [*]
+        --> ParcelAvailable [✓] -- parcel waiting
+        -^- Pick up once [✓] -- oneshot completed
+            --> PickParcel [✓] -- parcel picked up at the office
+        -^- Try another route [*] -- running [status: 0 failure from 3]
+            [-] Follow a route [*]
+                --> PlanRoute [✓] -- using route A
+                --> PathClear [✓] -- route A clear
+                --> MoveToDestination [*] -- moving, step 2/3
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+Blackboard: battery=90%  position=route A, step 2/3  parcel=carried  route=route A  obstacle=False
+
+--- Tick 7 ------------------------------------------------------------
+[o] Robot [*]
+    {-} Recharge if battery low [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 90%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver parcel [*]
+        --> ParcelAvailable [✓] -- parcel waiting
+        -^- Pick up once [✓] -- oneshot completed
+            --> PickParcel [✓] -- parcel picked up at the office
+        -^- Try another route [✓] -- succeeded [status: 0 failure from 3]
+            [-] Follow a route [✓]
+                --> PlanRoute [✓] -- using route A
+                --> PathClear [✓] -- route A clear
+                --> MoveToDestination [✓] -- arrived at the staff room
+        --> DeliverParcel [✓] -- parcel handed over
+        --> ReturnToDock [*] -- returning, step 1/3
+    --> Idle at dock [-]
+
+Blackboard: battery=80%  position=returning, step 1/3  parcel=delivered  route=route A  obstacle=False
+
+--- Tick 8 ------------------------------------------------------------
+[o] Robot [*]
+    {-} Recharge if battery low [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 80%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver parcel [*]
+        --> ParcelAvailable [✓] -- parcel waiting
+        -^- Pick up once [✓] -- oneshot completed
+            --> PickParcel [✓] -- parcel picked up at the office
+        -^- Try another route [✓] -- succeeded [status: 0 failure from 3]
+            [-] Follow a route [✓]
+                --> PlanRoute [✓] -- using route A
+                --> PathClear [✓] -- route A clear
+                --> MoveToDestination [✓] -- arrived at the staff room
+        --> DeliverParcel [✓] -- parcel handed over
+        --> ReturnToDock [*] -- returning, step 2/3
+    --> Idle at dock [-]
+
+Blackboard: battery=75%  position=returning, step 2/3  parcel=delivered  route=route A  obstacle=False
+
+--- Tick 9 ------------------------------------------------------------
+[o] Robot [✓]
+    {-} Recharge if battery low [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 75%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver parcel [✓]
+        --> ParcelAvailable [✓] -- parcel waiting
+        -^- Pick up once [✓] -- oneshot completed
+            --> PickParcel [✓] -- parcel picked up at the office
+        -^- Try another route [✓] -- succeeded [status: 0 failure from 3]
+            [-] Follow a route [✓]
+                --> PlanRoute [✓] -- using route A
+                --> PathClear [✓] -- route A clear
+                --> MoveToDestination [✓] -- arrived at the staff room
+        --> DeliverParcel [✓] -- parcel handed over
+        --> ReturnToDock [✓] -- back at the dock
+    --> Idle at dock [-]
+
+Blackboard: battery=70%  position=dock  parcel=delivered  route=route A  obstacle=False
+
+Job complete after 9 ticks: parcel delivered, robot back at the dock with 70% battery.
+
+Summary (one line per tick):
+tick  running behaviour    battery  position                 parcel     feedback
+   1  GoToDock                 10%  dock                     waiting    driving to the dock
+   2  GoToDock                 40%  dock                     waiting    charging, 40%
+   3  GoToDock                 70%  dock                     waiting    charging, 70%
+   4  GoToDock                100%  dock                     waiting    fully charged
+   5  MoveToDestination        95%  route A, step 1/3        carried    moving, step 1/3
+   6  MoveToDestination        90%  route A, step 2/3        carried    moving, step 2/3
+   7  ReturnToDock             80%  returning, step 1/3      delivered  returning, step 1/3
+   8  ReturnToDock             75%  returning, step 2/3      delivered  returning, step 2/3
+   9  ReturnToDock             70%  dock                     delivered  back at the dock

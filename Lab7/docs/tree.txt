@@ -1,0 +1,18 @@
+[o] Robot
+    {-} Recharge if battery low
+        -^- Battery low?
+            --> BatteryOK
+        --> GoToDock
+    {-} Deliver parcel
+        --> ParcelAvailable
+        -^- Pick up once
+            --> PickParcel
+        -^- Try another route
+            [-] Follow a route
+                --> PlanRoute
+                --> PathClear
+                --> MoveToDestination
+        --> DeliverParcel
+        --> ReturnToDock
+    --> Idle at dock
+
