@@ -1,0 +1,55 @@
+Reloaded 643 chunks from chroma_db/ in 0.22 s, without embedding the documents again
+
+1. cosine distance 0.408 (lower is closer)  handbook_22_23.pdf, page 57
+the library notice board or follow library mails regularly. 
+Renewal of Books: A book may be renewed only once online. Renewal 
+can be done online or through an SMS. 
+Library Fine: For all late return of books, a fine of Rs.5/- per day is 
+charged.  The fines, if any, are to be paid through smart card.  
+9. Library Clearance 
+For final year students, the issue of books stops a week before the 
+end semester examinations. The students must return the overdue 
+library books and deposit library dues if any. 
+10. Things to Carry while Visiting the Library 
+Library Card: Your ID card is your library card. If you are visiting 
+the library for the first time, please report at the library circulation 
+desk. The staff at the counter will help you to scan your ID card at
+
+2. cosine distance 0.518 (lower is closer)  handbook_22_23.pdf, page 58
+the shelf. Staff assistance may be sought for replacing the 
+books. 
+e. Users should avoid taking out several volumes of reports, 
+journals, and books at a time. 
+f. The library reading area should be used only for reference 
+and for consulting resource materials. 
+g. Use of a mobile phone is prohibited. 
+h. Users should fully cooperate with the library staff. In case 
+of any need, they should meet the Librarian. 
+i. Persistent defaulters of library rules will have their library 
+services suspended/withdrawn. 
+j. Students may refer to https://library.christuniversity.in  
+for the library rules and regulations.  
+14.  Library Contact Details 
+Telephone: 
+Knowledge Centre: 080 - 4012 9660|9661|9445 
+Undergraduate Library (UG): 080 - 4012 9114
+
+3. cosine distance 0.544 (lower is closer)  handbook_22_23.pdf, page 57
+CHRIST (Deemed to be University) 
+53 | Handbook 2022-23 
+ 
+• British Council Library 
+• DELNET services 
+• INFLIBNET 
+• Institute for Social and Economic Change (ISEC), 
+Bangalore 
+8. Circulation of Library Materials 
+ The Library Circulation timings are from 08.30 am- 08.30pm, 
+Monday-Saturday. 
+Borrowing Facility: Undergraduate students can borrow two books, 
+and postgraduate students can borrow four books at a time. The 
+reading time for the books borrowed is 14 days for undergraduate 
+and postgraduate students; however, for all law students, the 
+reading time is seven days. MPhil, PhD, and Postdoctoral scholars 
+can borrow books for 21 days only. The users are advised to check 
+the library notice board or follow library mails regularly.

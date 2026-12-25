@@ -1,0 +1,26 @@
+Loading documents
+  exam_instructions_march_2026.pdf: 2 pages
+  handbook_22_23.pdf: 249 pages
+  ugc_ug_pg_regulations_2025.pdf: 6 pages
+  total pages with text: 256
+chunk_size 400: 1309 chunks embedded and saved in 58.9 s
+chunk_size 800: 643 chunks embedded and saved in 41.6 s
+--- sample chunk {'source': 'handbook_22_23.pdf', 'page': 141} ---
+Student Council 
+The purpose of the Student Council is to promote quality of student 
+life within and outside the University. It is a support system for the 
+holistic development of the students and works in liaison with the 
+University Administration and leadership, and 
+Centres/Departments of the University.  
+The Student Council functions under the supervision of the 
+Director of Student Council, duly coordinated by the Faculty 
+Coordinators of the Student Council from each School and Campus, 
+appointed by the Vice Chancellor and who report to the Vice 
+Chancellor. 
+Objectives 
+a. To imbibe and inculcate among the students the Vision, 
+Mission and Core Values and Graduate Attributes of the 
+University. 
+b. To provide constructive feedback on various aspects of
+---
+chunk_size 1500: 401 chunks embedded and saved in 28.4 s
